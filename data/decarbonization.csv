@@ -1,0 +1,13 @@
+indicator,value,unit,year,source
+china_steel_co2_emissions,1830,Mt CO2,2022,"Nature Communications 2026, plant-level inventory"
+global_steel_co2_emissions,3.6,Gt CO2,2022,Nature Communications 2026
+china_share_global_steel_co2,54,%,2022,"Nature Communications 2026, as reported"
+world_co2_intensity,1.92,t CO2 / t crude steel,2024,"World Steel in Figures 2026, sustainability indicators"
+world_ghg_intensity,2.18,t CO2e / t crude steel,2024,"World Steel in Figures 2026, sustainability indicators"
+world_energy_intensity,20.95,GJ / t crude steel,2024,"World Steel in Figures 2026, sustainability indicators"
+china_eaf_share,10.6,% of crude steel,2025,World Steel in Figures 2026 (10.2% in 2024)
+china_eaf_target_2025,15,% of crude steel,2025,"14th Five-Year Plan / MIIT guidance, via CREA"
+china_eaf_target_2030,20,% of crude steel,2030,14th/15th Five-Year Plan guidance
+china_crude_steel_capacity,1173,Mt/yr,2023,"GMK Center / SEAISI, capacity and utilisation"
+china_capacity_utilisation,86.9,%,2023,GMK Center / SEAISI
+global_steel_overcapacity,560,Mt,2024,"CREA / OECD, as reported"
