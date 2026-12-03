@@ -19,8 +19,8 @@ def load(name):
 st.set_page_config(page_title="China Steel Industry Overview", layout="wide")
 st.title("China Steel Industry Overview")
 st.caption("Crude steel production, provincial concentration, demand, trade "
-           "and decarbonisation, 2015–2025. Sources: worldsteel, NBS China, "
-           "GACC, CREA — see data/SOURCES.md.")
+           "and decarbonisation, 2015–2025, with 2026 year-to-date. Sources: "
+           "worldsteel, NBS China, GACC, CREA — see data/SOURCES.md.")
 
 cw = load("china_world_production.csv")
 cc = load("country_comparison.csv")
@@ -38,7 +38,7 @@ c1.metric("China crude steel 2025", f"{latest['china_crude_steel_mt']:.1f} Mt",
 c2.metric("Share of world output", f"{latest['china_share_pct']:.1f}%")
 c3.metric("2020 peak", f"{peak['china_crude_steel_mt']:.1f} Mt",
           f"{100 * (latest['china_crude_steel_mt'] / peak['china_crude_steel_mt'] - 1):.1f}% since peak")
-c4.metric("Steel exports 2025", "119.0 Mt", "+121.6% vs 2020")
+c4.metric("Steel exports 2025", "119.02 Mt", "+121.6% vs 2020")
 
 tab1, tab2, tab3, tab4 = st.tabs(
     ["Production", "Provinces", "Process & decarbonisation", "Demand & trade"])
@@ -74,6 +74,10 @@ with tab4:
     st.line_chart(use.set_index("year")[["china_mt", "india_mt", "japan_mt", "world_mt"]])
     st.subheader("China steel exports (Mt, GACC)")
     st.bar_chart(trade.set_index("year")["steel_exports_mt"])
-    st.write("Exports rose from 53.7 Mt (2020) to a record 119.0 Mt (2025) "
-             "as domestic use fell 16.6% from 2021 to 2025.")
+    st.write("Exports rose from 53.7 Mt (2020) to a record 119.02 Mt (2025) "
+             "as domestic use fell 16.6% from 2021 to 2025. Imports fell to "
+             "6.06 Mt in 2025.")
+    ytd = load("production_2026_ytd.csv")
+    st.subheader("2026 so far — January to October only (not a full year)")
+    st.dataframe(ytd, width="stretch")
     st.dataframe(trade, width="stretch")

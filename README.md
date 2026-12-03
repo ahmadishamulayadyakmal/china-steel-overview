@@ -2,7 +2,8 @@
 
 How big is China's steel industry, where is it concentrated, and how far
 along is its decarbonisation? A business-insight analysis of the world's
-largest steel producer, 2015–2025, built entirely from open data.
+largest steel producer, 2015–2025, with 2026 year-to-date figures,
+built entirely from open data.
 
 Short answer: China still makes more than half the world's steel, but the
 era of growth is over. Output peaked in 2020 and has fallen in four of the
@@ -55,16 +56,24 @@ the derived shares and growth rates documented in
   about 60% of Hebei and more than Japan's whole 2024 output — but
   that figure is not from NBS or worldsteel, so it is not stored as
   data here (see `data/SOURCES.md`).
+- For **2025 only year-on-year changes were published** (BigMint):
+  Hebei ~190 Mt (−4.8%), Jiangsu −3%, Shandong −6%, Liaoning −2.7%,
+  Shanxi −12%, Guangdong +1%. No exact 2025 provincial tonnages were
+  published in accessible sources, so none are stored here — see
+  `data/provinces_2025_yoy.csv`, which records only the published
+  changes and the one approximate figure.
 
 ### 4. Domestic demand is falling faster than output — so steel is exported
 
 - Apparent steel use (finished products) in China fell from **954.4 Mt
   in 2021 to 796.0 Mt in 2025, −16.6%**, while India's rose **+50.5%**
   (106.2 → 159.8 Mt) and world use fell only −6.7%.
-- Steel exports filled the gap: **53.7 Mt in 2020 → 119.0 Mt in 2025,
+- Steel exports filled the gap: **53.7 Mt in 2020 → 119.02 Mt in 2025,
   +121.6%**, a record that finally passed the 2015 peak of 112.4 Mt.
-  Exports were **12.4% of 2025 production**. Imports were just 6.8 Mt
-  in 2024 (GACC).
+  Exports were **12.4% of 2025 production**. Imports fell to **6.06 Mt
+  in 2025 (−11.1%; 6.8 Mt in 2024)**. December 2025 alone set a monthly
+  record at 11.3 Mt, as exporters front-loaded shipments ahead of the
+  export-licensing regime that started on 1 January 2026 (GACC).
 
 ### 5. Decarbonisation is the weak spot
 
@@ -84,7 +93,26 @@ the derived shares and growth rates documented in
   2023 at 86.9% utilisation** (GMK Center/SEAISI), and global steel
   overcapacity was estimated at **~560 Mt in 2024** (CREA/OECD).
 
-### 6. One company is bigger than most countries
+### 6. 2026 so far — partial year, not a full year
+
+January–October 2026 (worldsteel October release, 24 November 2026;
+NBS for pig iron and finished steel; GACC for exports):
+
+- **China: 795.6 Mt of crude steel in Jan–Oct 2026, −2.8% year on
+  year** (October alone: 70.8 Mt, −1.6%). The decline continues, but
+  more slowly than 2025's −4.4%.
+- **World (70 countries): 1,509.3 Mt, −0.8%.** India kept growing
+  (144.1 Mt, +5.2%) and the US rebounded (72.5 Mt, +6.1%).
+- NBS reports China Jan–Oct pig iron at **691.52 Mt** and finished
+  steel at **1,173.48 Mt**.
+- Steel exports were **95.5 Mt in Jan–Oct 2026, −2.3% year on year** —
+  the export surge is easing as licensing bites.
+
+These are ten months, not a year: do not compare them with full-year
+totals. The 2026 full year arrives with World Steel in Figures 2027
+(~June 2027). See `data/production_2026_ytd.csv`.
+
+### 7. One company is bigger than most countries
 
 - **China Baowu produced 124.76 Mt in 2025 — more than Japan's
   entire national output (80.7 Mt).** The top 10 Chinese companies
@@ -110,6 +138,8 @@ in this README from `data/`.
 | `data/country_comparison.csv` | China, India, Japan, Indonesia, world | 2015–2025 |
 | `data/provinces_2023.csv` | Top 10 provinces (NBS) | 2023 |
 | `data/provinces_2024.csv` | Top 7 provinces, rounded (BigMint) | 2024 |
+| `data/provinces_2025_yoy.csv` | Provincial year-on-year changes only (BigMint); Hebei ~190 Mt | 2025 |
+| `data/production_2026_ytd.csv` | Jan–Oct 2026, partial year (worldsteel, NBS, GACC) | 2026 YTD |
 | `data/process_2025.csv` | BOF vs EAF share by country | 2025 |
 | `data/apparent_use.csv` | Apparent steel use, finished products | 2021–2025 |
 | `data/trade_exports.csv` | Steel exports (GACC) | 2020–2025 |
@@ -125,6 +155,13 @@ in this README from `data/`.
   2026 (see `data/SOURCES.md`).
 - **2025 China production is a worldsteel estimate** (`e` in the
   source); Indonesia's figures are estimates throughout.
+- **NBS and worldsteel differ slightly on 2025 China output**: NBS
+  reports 960.1 Mt, worldsteel 960.8 Mt (a 0.7 Mt gap). This repo
+  follows worldsteel for consistency with the series and notes the
+  NBS figure in `data/SOURCES.md`.
+- **2026 figures are January–October only** — partial-year data, not
+  a full-year total, and not comparable with the 2015–2025 series
+  without annualising (which this repo does not do).
 - **Apparent steel use is finished products, not crude steel** — do
   not subtract it from crude production to derive a balance.
 - **No official annual China steel-sector CO2 total exists.** The
@@ -134,6 +171,8 @@ in this README from `data/`.
   not from all Chinese mills.
 - Provincial data covers the top 10 (2023) / top 7 (2024) provinces
   only, and the 2024 provincial values are rounded to the nearest Mt.
+  For 2025 only year-on-year changes were published — no exact
+  provincial tonnages exist in accessible sources, so none are stored.
 - This is a descriptive overview, not a causal analysis: the demand
   slump, the export surge and the slow EAF transition overlap, and
   this repo does not attribute shares of the change to individual

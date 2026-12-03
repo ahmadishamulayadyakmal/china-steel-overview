@@ -131,14 +131,82 @@ write_csv("apparent_use.csv",
           [list(r) for r in apparent])
 
 # ---------------------------------------------------------------- Trade: GACC finished steel exports
+# 2025: exports 119.02 Mt (+7.5% y/y, a record passing the 2015 peak of
+# 112.4 Mt); imports 6.06 Mt (-11.1% y/y). December 2025 alone was
+# 11.3 Mt, a monthly record (front-loading ahead of the export-licensing
+# regime that started 1 Jan 2026). Sources: GACC via Reuters/Caixin,
+# 14 Jan 2026 — see data/SOURCES.md.
 trade = [
     # year, exports_mt, imports_mt (blank = not collected here)
     (2020, 53.7, ""), (2021, 66.9, ""), (2022, 67.3, ""),
-    (2023, 90.3, 7.6), (2024, 110.7, 6.8), (2025, 119.0, ""),
+    (2023, 90.3, 7.6), (2024, 110.7, 6.8), (2025, 119.02, 6.06),
 ]
 write_csv("trade_exports.csv",
           ["year", "steel_exports_mt", "steel_imports_mt"],
           [list(r) for r in trade])
+assert abs(119.02 / 960.8 * 100 - 12.4) < 0.05  # 2025 exports as % of production
+assert abs(119.02 / 53.7 - 1 - 1.216) < 0.005  # +121.6% vs 2020
+
+# ---------------------------------------------------------------- Provinces 2025, year-on-year only (BigMint)
+# No exact 2025 provincial tonnages were published in accessible
+# sources — only year-on-year changes (BigMint via biztrend24), plus an
+# approximate Hebei figure of ~190 Mt. Tonnages are NOT derived from the
+# % changes. rank_2024 is the 2024 ranking, carried over for ordering
+# only; the 2025 rank is not re-derived.
+prov2025 = [
+    # rank_2024, province, crude_steel_mt_approx, yoy_pct
+    (1, "Hebei", 190, -4.8),
+    (2, "Jiangsu", "", -3),
+    (3, "Shandong", "", -6),
+    (4, "Liaoning", "", -2.7),
+    (5, "Shanxi", "", -12),
+    (7, "Guangdong", "", 1),
+]
+rows = [[r, p, m, y] for r, p, m, y in prov2025]
+write_csv("provinces_2025_yoy.csv",
+          ["rank_2024", "province", "crude_steel_mt_approx", "yoy_pct"],
+          rows)
+# Hebei ~190 Mt vs the rounded 2024 figure (200 Mt) implies -5.0%,
+# within 0.5 pp of the published -4.8% (the published % is against
+# the exact, unrounded 2024 figure).
+assert abs((190 / 200 - 1) * 100 - (-4.8)) < 0.5
+
+# ---------------------------------------------------------------- Production 2026, year-to-date (partial year)
+# worldsteel monthly releases (Oct 2026 release, 24 Nov 2026) and NBS.
+# These are JANUARY-OCTOBER figures, not a full year — never compare
+# them with full-year totals as if they were. The 2026 full year will
+# come with World Steel in Figures 2027 (~June 2027).
+ytd = [
+    # period, country_or_region, indicator, value_mt, yoy_pct, source
+    ("2026-01 to 2026-10", "World (70 countries)", "crude steel", 1509.3, -0.8,
+     "worldsteel, Oct 2026 release (24 Nov 2026)"),
+    ("2026-01 to 2026-10", "China", "crude steel", 795.6, -2.8,
+     "worldsteel, Oct 2026 release (24 Nov 2026)"),
+    ("2026-10", "China", "crude steel", 70.8, -1.6,
+     "worldsteel, Oct 2026 release (24 Nov 2026)"),
+    ("2026-01 to 2026-10", "India", "crude steel", 144.1, 5.2,
+     "worldsteel, Oct 2026 release (24 Nov 2026)"),
+    ("2026-01 to 2026-10", "United States", "crude steel", 72.5, 6.1,
+     "worldsteel, Oct 2026 release (24 Nov 2026)"),
+    ("2026-01 to 2026-09", "World", "crude steel", 1367.5, "",
+     "worldsteel, Sep 2026 release"),
+    ("2026-01 to 2026-09", "China", "crude steel", 724.8, -2.9,
+     "worldsteel, Sep 2026 release"),
+    ("2026-01 to 2026-10", "China", "pig iron", 691.52, "",
+     "NBS (via press reporting)"),
+    ("2026-01 to 2026-10", "China", "finished steel", 1173.48, "",
+     "NBS (via press reporting)"),
+    ("2026-01 to 2026-10", "China", "steel exports", 95.5, -2.3,
+     "GACC (via press reporting)"),
+    ("2026-01 to 2026-09", "China", "steel exports", 85.641, "",
+     "GACC (via press reporting)"),
+]
+write_csv("production_2026_ytd.csv",
+          ["period", "country_or_region", "indicator", "value_mt", "yoy_pct", "source"],
+          [list(r) for r in ytd])
+# NBS reports China Jan-Oct crude steel as 795.61 Mt; worldsteel rounds
+# it to 795.6 Mt. The two agree to one decimal place.
+assert abs(795.61 - 795.6) < 0.05
 
 # ---------------------------------------------------------------- Top Chinese companies 2025 (WSIF 2026)
 companies = [

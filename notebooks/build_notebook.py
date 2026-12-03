@@ -125,7 +125,8 @@ cells.append(nbf.v4.new_code_cell(
 cells.append(nbf.v4.new_markdown_cell(
     "## 6. Exports absorbed the surplus\n\n"
     "Finished steel exports more than doubled from 53.7 Mt (2020) to a\n"
-    "record 119.0 Mt (2025) — 12.4% of that year's production."))
+    "record 119.02 Mt (2025) — 12.4% of that year's production. Imports "
+    "fell to 6.06 Mt in 2025."))
 
 cells.append(nbf.v4.new_code_cell(
     "trade.plot.bar(x='year', y='steel_exports_mt', legend=False)\n"
