@@ -123,8 +123,8 @@ This repo is the business/sustainability complement to
 which models plant energy use with machine learning on UCI data. That
 repo answers "how much energy does this plant use"; this one answers
 "how much carbon does the route and the scrap supply decide". The
-China production series is shared with
-[`china-steel-overview`](https://github.com/ahmadishamulayadyakmal/china-steel-overview).
+production series is the one canonical table `../data/world_steel_production.csv`, shared with the
+[`overview/`](../overview/) chapter.
 
 ## Limitations
 

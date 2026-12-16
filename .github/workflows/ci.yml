@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  chapters:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - folder: overview
+            run: python src/validate_data.py
+          - folder: demand
+            run: python src/build_data.py && python src/forecast.py && python src/validate_data.py
+          - folder: carbon
+            run: python src/build_clean_data.py && python src/validate_data.py
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        working-directory: ${{ matrix.folder }}
+        run: pip install -r requirements.txt
+      - name: Build and validate ${{ matrix.folder }}
+        working-directory: ${{ matrix.folder }}
+        run: ${{ matrix.run }}
+
+  one-production-table:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No pasted copies of the production table
+        run: |
+          test -f data/world_steel_production.csv
+          ! git ls-files | grep -E '(^|/)(production|china_world_production|country_comparison|production_raw)\.csv$'
