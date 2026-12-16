@@ -119,7 +119,7 @@ truth.
 ## Related work
 
 This repo is the business/sustainability complement to
-[`steel-industry-energy`](https://github.com/ahmadishamulayadyakmal/steel-industry-energy),
+[`industrial-ml-benchmarks`](https://github.com/ahmadishamulayadyakmal/industrial-ml-benchmarks),
 which models plant energy use with machine learning on UCI data. That
 repo answers "how much energy does this plant use"; this one answers
 "how much carbon does the route and the scrap supply decide". The
