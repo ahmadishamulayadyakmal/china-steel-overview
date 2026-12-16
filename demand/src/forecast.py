@@ -51,7 +51,7 @@ def main():
     # Backtest: train 2018-2022, test 2023-2025. Three models, same test.
     train = y.loc[2018:2022]
     test = y.loc[2023:2025]
-    holt_bt = ExponentialSmoothing(train, trend="add", damped_trend=True,
+    holt_bt = ExponentialSmoothing(train.reset_index(drop=True), trend="add", damped_trend=True,
                                    seasonal=None).fit(optimized=True)
     pred_bt = holt_bt.forecast(len(test))
     naive_bt = np.full(len(test), train.iloc[-1])
@@ -70,7 +70,7 @@ def main():
                         "mape_pct": mape(test.values, pred)})
 
     # Full fits and 2026-2030 forecasts, one per model.
-    holt = ExponentialSmoothing(y, trend="add", damped_trend=True,
+    holt = ExponentialSmoothing(y.reset_index(drop=True), trend="add", damped_trend=True,
                                 seasonal=None).fit(optimized=True)
     cn_fc = {"holt_trend": pd.Series(holt.forecast(len(FORECAST_YEARS)).values,
                                       index=FORECAST_YEARS)}

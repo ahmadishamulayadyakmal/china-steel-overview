@@ -46,7 +46,7 @@ CELLS = [
      "is the forecast fan, not a single line."),
     ("code", "y = demand[demand['country'] == 'China'].set_index('year')"
      "['demand_mt']\ntrain, test = y.loc[2018:2022], y.loc[2023:2025]\n"
-     "holt = ExponentialSmoothing(train, trend='add', damped_trend=True, "
+     "holt = ExponentialSmoothing(train.reset_index(drop=True), trend='add', damped_trend=True, "
      "seasonal=None).fit(optimized=True)\npred_holt = holt.forecast(3)\n"
      "pred_naive = np.full(3, train.iloc[-1])\ncoef = np.polyfit("
      "np.arange(5), np.log(train.values), 1)\n"
