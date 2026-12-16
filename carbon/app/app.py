@@ -24,7 +24,7 @@ st.caption("Scrap, EAF, and the carbon cost of a tonne of steel. Sources: "
 
 intensity = load("route_intensity.csv")
 routes = load("country_routes.csv")
-prod = load("production.csv")
+prod = pd.read_csv(DATA.parent.parent / "data" / "world_steel_production.csv").drop(columns=["source", "vintage", "note"])
 recycled = load("recycled_use.csv")
 share = load("recycled_share.csv")
 scen = load("scenarios.csv")

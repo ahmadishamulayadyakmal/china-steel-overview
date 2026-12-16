@@ -15,6 +15,7 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 DATA.mkdir(exist_ok=True)
+CANON = ROOT.parent / "data" / "world_steel_production.csv"  # one canonical production table
 
 
 def write_csv(name, header, rows):
@@ -39,9 +40,7 @@ china_world = [
     (2024, 1005.1, 1887), (2025, 960.8, 1849),
 ]
 rows = [[y, c, w, round(100 * c / w, 1)] for y, c, w in china_world]
-write_csv("china_world_production.csv",
-          ["year", "china_crude_steel_mt", "world_crude_steel_mt", "china_share_pct"],
-          rows)
+# China/world series: see the canonical table checked below (CANON).
 # cross-checks: 2024/2025 China and world must equal WSIF 2026
 assert china_world[-2] == (2024, 1005.1, 1887)
 assert china_world[-1] == (2025, 960.8, 1849)
@@ -66,9 +65,11 @@ comparison = [
     (2024, 1005.1, 149.4, 84.0, 18.6, 1887),
     (2025, 960.8, 164.9, 80.7, 19.0, 1849),
 ]
-write_csv("country_comparison.csv",
-          ["year", "china_mt", "india_mt", "japan_mt", "indonesia_mt", "world_mt"],
-          [list(r) for r in comparison])
+with open(CANON, newline="", encoding="utf-8") as f:
+    canon = [(int(r["year"]), float(r["china_mt"]), float(r["india_mt"]), float(r["japan_mt"]),
+              float(r["indonesia_mt"]), float(r["world_mt"])) for r in csv.DictReader(f)]
+assert canon == [tuple(map(float, r)) for r in comparison], "canonical table differs from transcription"
+assert [(y, c, w) for y, c, _, _, _, w in canon] == [(y, c, float(w)) for y, c, w in china_world]
 assert tuple(comparison[-1][1:5]) == (960.8, 164.9, 80.7, 19.0)
 assert tuple(comparison[-2][1:5]) == (1005.1, 149.4, 84.0, 18.6)
 

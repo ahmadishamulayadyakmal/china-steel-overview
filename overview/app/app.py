@@ -22,8 +22,10 @@ st.caption("Crude steel production, provincial concentration, demand, trade "
            "and decarbonisation, 2015–2025, with 2026 year-to-date. Sources: "
            "worldsteel, NBS China, GACC, CREA — see data/SOURCES.md.")
 
-cw = load("china_world_production.csv")
-cc = load("country_comparison.csv")
+CANON = ROOT.parent / "data" / "world_steel_production.csv"  # one canonical table
+cc = pd.read_csv(CANON).drop(columns=["source", "vintage", "note"])
+cw = cc.rename(columns={"china_mt": "china_crude_steel_mt", "world_mt": "world_crude_steel_mt"})[["year", "china_crude_steel_mt", "world_crude_steel_mt"]].copy()
+cw["china_share_pct"] = (100 * cw["china_crude_steel_mt"] / cw["world_crude_steel_mt"]).round(1)
 prov = load("provinces_2023.csv")
 proc = load("process_2025.csv")
 use = load("apparent_use.csv")

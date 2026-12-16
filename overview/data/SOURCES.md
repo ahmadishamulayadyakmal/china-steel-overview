@@ -35,8 +35,8 @@ asserts them against the published totals.
 
 | File | Source | URL |
 |---|---|---|
-| `china_world_production.csv` | World Steel Association (worldsteel), annual crude steel series, via the ChinaData mirror of worldsteel data; world totals from **World Steel in Figures 2026** | https://worldsteel.org/data/world-steel-in-figures/world-steel-in-figures-2026/ and https://chinadata.live/data/steel-production-china-vs-world/ |
-| `country_comparison.csv` | worldsteel, via ChinaData (China) and a worldsteel-based country table, Sep 2026 vintage (India, Japan, Indonesia); world totals from World Steel in Figures 2026 | as above; https://anystat.ai/stats/1255/crude-steel-production-by-country-2015-2025-1785444312 |
+| `../data/world_steel_production.csv` (China and world columns) | World Steel Association (worldsteel), annual crude steel series, via the ChinaData mirror of worldsteel data; world totals from **World Steel in Figures 2026** | https://worldsteel.org/data/world-steel-in-figures/world-steel-in-figures-2026/ and https://chinadata.live/data/steel-production-china-vs-world/ |
+| `../data/world_steel_production.csv` (India, Japan, Indonesia columns) | worldsteel, via ChinaData (China) and a worldsteel-based country table, Sep 2026 vintage (India, Japan, Indonesia); world totals from World Steel in Figures 2026 | as above; https://anystat.ai/stats/1255/crude-steel-production-by-country-2015-2025-1785444312 |
 | `provinces_2023.csv` | National Bureau of Statistics of China (NBS), reported by SEAISI / Mysteel Global, 24 Jan 2024 | https://www.seaisi.org/details/24152?type=news-rooms |
 | `provinces_2024.csv` | NBS data as compiled by BigMint (SteelMint) analysis of CY2024 provincial output; rounded to the nearest Mt | https://www.steelmint.in/chinas-crude-steel-output-drops-to-5-year-low-in-cy24-has-production-plateaued-bigmint-analysis-621721 |
 | `provinces_2025_yoy.csv` | BigMint analysis of CY2025 provincial output (via biztrend24): year-on-year changes only, plus approximate Hebei ~190 Mt; no exact tonnages published | BigMint via biztrend24 (2025 provincial % changes) |

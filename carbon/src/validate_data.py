@@ -24,7 +24,7 @@ def main():
 
     intensity = pd.read_csv(DATA / "route_intensity.csv")
     routes = pd.read_csv(DATA / "country_routes.csv")
-    prod = pd.read_csv(DATA / "production.csv")
+    prod = pd.read_csv(DATA.parent.parent / "data" / "world_steel_production.csv").drop(columns=["source", "vintage", "note"])
     recycled = pd.read_csv(DATA / "recycled_use.csv")
     share = pd.read_csv(DATA / "recycled_share.csv")
     savings = pd.read_csv(DATA / "scrap_savings.csv")

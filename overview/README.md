@@ -134,8 +134,7 @@ in this README from `data/`.
 
 | File | Content | Years |
 |---|---|---|
-| `data/china_world_production.csv` | China vs world crude steel, share | 2015–2025 |
-| `data/country_comparison.csv` | China, India, Japan, Indonesia, world | 2015–2025 |
+| `../data/world_steel_production.csv` | China, India, Japan, Indonesia, world crude steel (the one canonical table, shared by all chapters) | 2015-2025 |
 | `data/provinces_2023.csv` | Top 10 provinces (NBS) | 2023 |
 | `data/provinces_2024.csv` | Top 7 provinces, rounded (BigMint) | 2024 |
 | `data/provinces_2025_yoy.csv` | Provincial year-on-year changes only (BigMint); Hebei ~190 Mt | 2025 |

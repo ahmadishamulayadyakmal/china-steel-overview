@@ -66,7 +66,7 @@ PDF itself. `src/build_clean_data.py` reproduces `data/` from
   sibling repo `china-steel-overview`, `data/decarbonization.csv`):
   world average energy intensity 20.95 GJ/t crude steel, 2024.
 
-## Production and routes by country — `production.csv`, `country_routes.csv`
+## Production and routes by country — `../data/world_steel_production.csv` (shared canonical table), `country_routes.csv`
 
 - **World Steel in Figures 2026** (via `china-steel-overview`):
   crude steel production 2015–2025 and BOF/EAF shares 2025. 2025 China

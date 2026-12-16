@@ -59,7 +59,7 @@ NOT_YET_PUBLISHED = [
 def show_vintages():
     import pandas as pd
 
-    prod = pd.read_csv(DATA / "production.csv")
+    prod = pd.read_csv(DATA.parent.parent / "data" / "world_steel_production.csv").drop(columns=["source", "vintage", "note"])
     recycled = pd.read_csv(DATA / "recycled_use.csv")
     print("Current vintages in data/:")
     print(f"  Crude steel production: {int(prod['year'].min())}-"

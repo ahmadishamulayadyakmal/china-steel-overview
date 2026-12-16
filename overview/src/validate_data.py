@@ -45,8 +45,10 @@ def read(name):
         return list(csv.DictReader(f))
 
 
-cw = read("china_world_production.csv")
-cc = read("country_comparison.csv")
+with open(ROOT.parent / "data" / "world_steel_production.csv", encoding="utf-8") as f:
+    cc = list(csv.DictReader(f))  # one canonical table
+cw = [{"year": r["year"], "china_crude_steel_mt": r["china_mt"], "world_crude_steel_mt": r["world_mt"],
+       "china_share_pct": str(round(100 * float(r["china_mt"]) / float(r["world_mt"]), 1))} for r in cc]
 prov = read("provinces_2023.csv")
 proc = {r["country"]: r for r in read("process_2025.csv")}
 app = read("apparent_use.csv")

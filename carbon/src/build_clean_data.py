@@ -54,7 +54,6 @@ def main():
     copies = {
         "route_intensity_raw.csv": "route_intensity.csv",
         "country_routes_raw.csv": "country_routes.csv",
-        "production_raw.csv": "production.csv",
         "recycled_use_raw.csv": "recycled_use.csv",
         "recycled_share_raw.csv": "recycled_share.csv",
         "indonesia_raw.csv": "indonesia.csv",
