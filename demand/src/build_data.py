@@ -75,7 +75,8 @@ def main():
 
     demand = pd.concat([
         china.assign(country="China").rename(
-            columns={"apparent_steel_use_mt": "demand_mt"}),
+            columns={"apparent_steel_use_mt": "demand_mt",
+                     "vintage_note": "note"}),  # keeps the 2018-2020 vintage flags
         indo_realised.assign(country="Indonesia").rename(
             columns={"apparent_steel_consumption_mt": "demand_mt"}),
     ], ignore_index=True)
