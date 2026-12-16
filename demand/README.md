@@ -77,7 +77,7 @@ coking coal logistics that feed it.
 - **Indonesia forecast:** four realised annual points are too few for a
   time-series model, so the forecast is a transparent scenario model —
   growth rates (3.5% / 5.0% / 6.5% per year) applied to the 2024 base of
-  18.3 Mt — validated against the realised 2021-2024 CAGR of 5.8% and the
+  18.3 Mt — compared with the realised 2021-2024 CAGR of 5.8% and the
   SEAISI 2025 forecast.
 - **Sector forecasts:** total demand × sector shares, held at the latest
   published allocation. Sector shares are **labelled allocations, not
